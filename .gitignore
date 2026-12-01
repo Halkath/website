@@ -1,18 +1,23 @@
-# Build and Release Folders
-bin-debug/
-bin-release/
-[Oo]bj/
-[Bb]in/
+# Next.js application dependencies and output
+rainy-website/node_modules/
+rainy-website/.next/
+rainy-website/out/
+rainy-website/coverage/
 
-# Other files and folders
-.settings/
+# Deployment and local tool state
+.vercel/
+.turbo/
+*.tsbuildinfo
 
-# Executables
-*.swf
-*.air
-*.ipa
-*.apk
+# Runtime secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+rainy-website/.env
+rainy-website/.env.*
+!rainy-website/.env.example
 
-# Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
-# should NOT be excluded as they contain compiler settings and other important
-# information for Eclipse / Flash Builder.
+# Logs and local operating-system files
+*.log
+.DS_Store
+Thumbs.db

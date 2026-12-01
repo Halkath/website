@@ -1313,7 +1313,7 @@ main{position:relative;z-index:1}
               </div>
               <div class="receipt-pair"><span id="rAmount"></span></div>
               <div class="receipt-meta">
-                <div><span>Deal type</span><b id="rType"></b></div>
+                <div><span>Exchange type</span><b id="rType"></b></div>
                 <div><span>Exchanger ID</span><b id="rExchanger"></b></div>
               </div>
               <div class="receipt-status"><span class="status ok" id="rStatus"></span></div>
@@ -1747,6 +1747,15 @@ main{position:relative;z-index:1}
       return isNaN(date.getTime()) ? String(value) : date.toLocaleString();
     }
 
+    function formatExchangeType(deal) {
+      var sending = String(deal.sending || '').trim();
+      var receiving = String(deal.receiving || '').trim();
+      if (sending && receiving && sending !== 'N/A' && receiving !== 'N/A') {
+        return sending.toUpperCase() + ' → ' + receiving.toUpperCase();
+      }
+      return deal.type || 'N/A';
+    }
+
     function showError(message) {
       input.classList.add('is-error');
       errorEl.textContent = message;
@@ -1778,7 +1787,7 @@ main{position:relative;z-index:1}
         document.getElementById('rId').textContent = deal.id || key;
         document.getElementById('rDate').textContent = formatDate(deal.date);
         document.getElementById('rAmount').textContent = deal.amount || 'N/A';
-        document.getElementById('rType').textContent = deal.type || 'N/A';
+        document.getElementById('rType').textContent = formatExchangeType(deal);
         document.getElementById('rExchanger').textContent = deal.exchangerId || 'Not assigned';
         var statusEl = document.getElementById('rStatus');
         statusEl.className = 'status ' + statusClass(deal.status);
@@ -1819,7 +1828,7 @@ main{position:relative;z-index:1}
         bottom.className = 'deal-row-bottom';
         var summary = document.createElement('span');
         summary.className = 'deal-pair-amt';
-        summary.textContent = (deal.type || 'N/A') + ' · ' + (deal.amount || 'N/A');
+        summary.textContent = formatExchangeType(deal) + ' · ' + (deal.amount || 'N/A');
         var exchanger = document.createElement('span');
         exchanger.className = 'deal-row-net';
         exchanger.textContent = 'Exchanger: ' + (deal.exchangerId || 'N/A');
